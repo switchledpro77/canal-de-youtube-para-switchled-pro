@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><body style="margin:0"><script>
+const CY='#35d6ff',MG='#ff2fc0';let L={};
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]};
+// Letras del logo original, recortadas como blanco sobre transparente
+function letras(img,x,y,w,h){const [c,X]=mk(w,h);X.drawImage(img,x,y,w,h,0,0,w,h);const d=X.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){let m=Math.min(p[i],p[i+1]),a=Math.max(0,Math.min(1,(m-105)/115));p[i]=p[i+1]=p[i+2]=255;p[i+3]=a*255}X.putImageData(d,0,0);return c}
+async function init(){const img=new Image();img.src='/reels/mapping-novastar/fuente/banner.jpg';await img.decode();L.s=letras(img,704,402,744,232);L.p=letras(img,826,662,648,84);await Promise.all([500,600,700,800].map(w=>document.fonts.load(w+' 40px "Inter Display"')))}
+function fondo(X,W,H){let g=X.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2a0b6b');g.addColorStop(.3,'#07043a');g.addColorStop(.65,'#08045a');g.addColorStop(1,'#3a06b8');X.fillStyle=g;X.fillRect(0,0,W,H)}
+function banda(X,x0,y0,x1,y1,h,c){X.fillStyle=c;X.beginPath();X.moveTo(x0,y0);X.lineTo(x1,y1);X.lineTo(x1,y1+h);X.lineTo(x0,y0+h);X.fill()}
+function marco(X,s,rot,w,al,glow){X.save();X.rotate(rot);X.globalAlpha=al;let g=X.createLinearGradient(-s*.2,-s/2,s*.2,s/2);g.addColorStop(.15,MG);g.addColorStop(.55,'#c9a6ff');g.addColorStop(.9,CY);const p=()=>{X.beginPath();X.roundRect(-s/2,-s/2,s,s,s*.055)};
+ if(glow){for(const [k,a,f] of [[5,.45,3.2],[3,.8,1.2]]){p();X.filter=`blur(${w*f}px)`;X.globalAlpha=al*a;X.strokeStyle=g;X.lineWidth=w*k;X.stroke()}X.filter='none';X.globalAlpha=al;p();X.strokeStyle=g;X.lineWidth=w*1.7;X.stroke();p();X.strokeStyle='#fff';X.lineWidth=w*.8;X.stroke()}else{p();X.strokeStyle=g;X.lineWidth=w;X.stroke()}X.restore()}
+// Emblema centrado en (x,y); s = lado del marco
+function emblema(X,x,y,s){X.save();X.translate(x,y);marco(X,s*.98,Math.PI*.165,s*.02,.5,0);
+ X.save();X.beginPath();X.arc(0,0,s*.41,0,7);X.clip();const q=s*.034;for(let r=-14;r<=14;r++)for(let k=-14;k<=14;k++){let a=k*q+(r%2?q/2:0),b=r*q*.9,d=Math.hypot(a,b)/(s*.41);if(d>1||Math.abs(b)<s*.21)continue;X.fillStyle='rgba(120,150,255,.75)';X.beginPath();X.arc(a,b,q*.36*(1-.6*Math.abs(a)/(s*.41)),0,7);X.fill()}X.restore();
+ marco(X,s,-Math.PI*.08,s*.017,1,1);
+ const w=s*.84,h=w*232/744,h2=w*84/648,gp=s*.035,y0=-(h+gp+h2)/2;X.drawImage(L.s,-w/2,y0,w,h);X.drawImage(L.p,-w/2,y0+h+gp,w,h2);X.restore()}
+function logo(){const [c,X]=mk(800,800);fondo(X,800,800);banda(X,0,150,800,-110,70,'rgba(150,40,240,.5)');banda(X,0,900,800,640,70,'rgba(255,30,210,.55)');emblema(X,400,400,535);return c.toDataURL('image/png').slice(22)}
+function banner(T){const W=2560,H=1440,[c,X]=mk(W,H);fondo(X,W,H);
+ banda(X,0,330,W,-420,130,'rgba(150,40,240,.45)');banda(X,0,520,W,-230,50,'rgba(255,47,192,.28)');banda(X,0,1810,W,1060,150,'rgba(120,30,255,.6)');banda(X,0,1990,W,1240,80,'rgba(255,30,210,.55)');
+ X.fillStyle='rgba(120,150,255,.16)';for(let y=20;y<H;y+=30)for(let x=20;x<W;x+=30){let e=Math.max(0,Math.abs(x-1280)/1280-.62)/.38;if(e>0){X.beginPath();X.arc(x,y,9*e,0,7);X.fill()}}
+ // zona segura: 1546 x 423 centrada (x 507-2053, y 508-932)
+ emblema(X,707,720,292);X.textBaseline='alphabetic';X.textAlign='left';const x=948,mx=1060;
+ const t=(s,y,z,w,col)=>{X.font=`${w} ${z}px "Inter Display"`;let k=Math.min(1,mx/X.measureText(s).width);X.font=`${w} ${z*k}px "Inter Display"`;X.fillStyle=col;X.fillText(s,x,y);return X.measureText(s).width};
+ t(T[0],660,148,800,'#fff');t(T[1],752,60,700,'#fff');let a=t('240-615-0946',872,84,800,CY);X.font='700 50px "Inter Display"';X.fillStyle='#fff';X.fillText('switchledpro.com',x+a+36,872);return c.toDataURL('image/png').slice(22)}
+</script>

@@ -26,8 +26,8 @@ LED screens, LED wall, church LED wall, LED wall rental Maryland, LED screen rep
 - [ ] Ocultar la lista "Novastar Maping" o renombrarla a "NovaStar Mapping"
 - [ ] Pasar los enlaces de la descripción a la sección Enlaces
 - [ ] Reemplazar la descripción por la de arriba
-- [ ] Banner horizontal, con el logo más pequeño, servicios y teléfono
-- [ ] Recortar el logo para quitar las franjas negras
+- [ ] Subir el banner nuevo (`imagenes/banner-espanol-2560x1440.png` o la versión en inglés)
+- [ ] Subir el logo nuevo (`imagenes/logo-800x800.png`)
 - [ ] Añadir las palabras clave
 
 ## Ideas de videos
