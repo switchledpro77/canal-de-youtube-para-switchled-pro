@@ -1,0 +1,10 @@
+.env*
+.venv/
+node_modules/
+__pycache__/
+modelo/
+*.wav
+*.npy
+partes.txt
+reels/*/fuente/p[0-9].mp4
+reels/*/fuente/s_*.jpg
