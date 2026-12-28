@@ -5,9 +5,9 @@ v=PiperVoice.load(d,config_path=d+'.json')
 # (hablado, subtítulos por frase)
 S=[
 ("¿Cuánto cuesta una pantalla led? Quizás menos de lo que imaginas.",["¿Cuánto cuesta una pantalla LED?","Quizás menos de lo que imaginas."]),
-("Una pantalla pequeña, de unos seis por diez pies, empieza alrededor de seis mil novecientos noventa y nueve dólares.",["Una pantalla pequeña,","de unos 6 × 10 pies,","empieza alrededor de $6,999."]),
+("Una pantalla pequeña, de unos seis por diez pies, empieza alrededor de seis mil novecientos noventa y nueve dólares. Eso es solo la pantalla.",["Una pantalla pequeña,","de unos 6 × 10 pies,","empieza alrededor de $6,999.","Eso es solo la pantalla."]),
 ("Pero el precio final depende de tres cosas. Uno: el tamaño. Mientras más grande la pantalla, más sube la inversión.",["Pero el precio final","depende de tres cosas.","Uno: el tamaño.","Mientras más grande la pantalla,","más sube la inversión."]),
-("Dos: la instalación. Puede ser aérea, de piso, o con una estructura de base.",["Dos: la instalación.","Puede ser aérea, de piso,","o con una estructura de base."]),
+("Dos: la instalación. Se cotiza aparte, con la parte eléctrica, la base y el soporte. Puede ser aérea, de piso, o con base.",["Dos: la instalación.","Se cotiza aparte, con la parte","eléctrica, la base y el soporte.","Puede ser aérea,","de piso,","o con base."]),
 ("Tres: la distancia. Si tu público está cerca, necesitas más resolución.",["Tres: la distancia.","Si tu público está cerca,","necesitas más resolución."]),
 ("Por eso, cada pantalla se cotiza según tu espacio.",["Por eso, cada pantalla","se cotiza según tu espacio."]),
 ("Mándanos las medidas, y te preparamos tu cotización. Escríbele a Suích, Led Pro.",["Mándanos las medidas","y te preparamos tu cotización.","Escríbele a Switch LEDPro."]),

@@ -5,9 +5,9 @@ v=PiperVoice.load(d,config_path=d+'.json')
 # (hablado, subtítulos por frase)
 S=[
 ("How much does an L E D wall cost? Maybe less than you think.",["How much does an LED wall cost?","Maybe less than you think."]),
-("A small wall, about ten by six feet, starts at around six thousand, nine hundred ninety nine dollars.",["A small wall,","about 10 × 6 feet,","starts at around $6,999."]),
+("A small wall, about ten by six feet, starts at around six thousand, nine hundred ninety nine dollars. That's for the screen only.",["A small wall,","about 10 × 6 feet,","starts at around $6,999.","That's for the screen only."]),
 ("But the final price depends on three things. One: size. The bigger the wall, the bigger the investment.",["But the final price","depends on three things.","One: size.","The bigger the wall,","the bigger the investment."]),
-("Two: installation. It can hang from above, sit on the floor, or stand on a base frame.",["Two: installation.","It can hang from above,","sit on the floor,","or stand on a base frame."]),
+("Two: installation. It's quoted separately, with electrical work, base and support. It can hang from above, sit on the floor, or stand on a base.",["Two: installation.","It's quoted separately, with","electrical work, base and support.","It can hang from above,","sit on the floor,","or stand on a base."]),
 ("Three: distance. If your audience sits close, you need more resolution.",["Three: distance.","If your audience sits close,","you need more resolution."]),
 ("That's why every wall is quoted for your space.",["That's why every wall","is quoted for your space."]),
 ("Send us your measurements, and we'll prepare your quote. Message Switch, L E D Pro.",["Send us your measurements","and we'll prepare your quote.","Message Switch LEDPro."]),

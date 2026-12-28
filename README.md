@@ -9,8 +9,9 @@ Material para [@switchledpro](https://www.youtube.com/@switchledpro): pantallas 
   - `publicacion.md`: título y descripción para YouTube.
   - `fuente/`: código del video. Se regenera con `fuente/generar.sh`.
 
-- `reels/precio-pantalla-led/`: reel "¿Cuánto cuesta una pantalla LED?" (43 s), con la misma estructura.
-- `reels/led-wall-price-english/`: versión en inglés del reel del precio (40 s).
+- `reels/precio-pantalla-led/`: reel "¿Cuánto cuesta una pantalla LED?" (49 s), con la misma estructura.
+- `reels/led-wall-price-english/`: versión en inglés del reel del precio (46 s).
+- `canal/precios-de-mercado.md`: precios publicados por tiendas de EE. UU.
 - `canal/tendencias-youtube.md`: qué se busca en YouTube y plan de videos.
 
 Los guiones están en `fuente/voz.py` de cada reel (texto hablado y subtítulos) y las escenas en `fuente/reel.html`.
