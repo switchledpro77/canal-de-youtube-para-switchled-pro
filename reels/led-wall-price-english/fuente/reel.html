@@ -1,0 +1,47 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c width=1080 height=1920></canvas>
+<script>
+const X=c.getContext('2d'),W=1080,H=1920,CY='#35d6ff',MG='#ff3fc8',WH='#fff',MU='#b9bfee';
+const F=(s,w=700)=>{X.font=`${w} ${s}px "Inter Display","Inter",sans-serif`};
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)},lp=(a,b,p)=>a+(b-a)*p;
+let TL,img;
+function rr(x,y,w,h,r,f,s,lw=3){X.beginPath();X.roundRect(x,y,w,h,r);if(f){X.fillStyle=f;X.fill()}if(s){X.strokeStyle=s;X.lineWidth=lw;X.stroke()}}
+function tx(s,x,y,size,col=WH,al='left',w=700){F(size,w);X.fillStyle=col;X.textAlign=al;X.textBaseline='alphabetic';X.fillText(s,x,y)}
+function fade(a,f){X.save();X.globalAlpha*=cl(a);f();X.restore()}
+function bg(t){let g=X.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0a0640');g.addColorStop(.55,'#07042b');g.addColorStop(1,'#1c0757');X.fillStyle=g;X.fillRect(0,0,W,H);
+ X.save();X.translate(0,Math.sin(t*.4)*14);[[0,'rgba(190,40,220,.38)',-60,70],[0,'rgba(90,30,220,.45)',30,60]].forEach(([_,c,y,h])=>{X.fillStyle=c;X.beginPath();X.moveTo(0,y+130);X.lineTo(560,y-60);X.lineTo(560,y-60+h);X.lineTo(0,y+130+h);X.fill()});
+ [['rgba(120,20,255,.5)',1800,80],['rgba(255,40,210,.45)',1880,60]].forEach(([c,y,h])=>{X.fillStyle=c;X.beginPath();X.moveTo(420,y+130);X.lineTo(W,y-80);X.lineTo(W,y-80+h);X.lineTo(420,y+130+h);X.fill()});X.restore()}
+function title(step,s,p){fade(ez(p*3),()=>{let y=lp(24,0,ez(p*3));if(step){rr(90,190+y,68,68,34,MG);tx(step,124,239+y,44,WH,'center',800)}
+ let L=s.split('\n');L.forEach((l,i)=>tx(l,90,(step?338:300)+i*88+y,82,WH,'left',800))})}
+// ---- piezas ----
+function tile2(x,y,w,h){let r=w/h,sw=1536,sh=sw/r;if(sh>1152){sh=1152;sw=sh*r}X.drawImage(img,1080-sw/2,570-sh/2,sw,sh,x,y,w,h)}
+function dots(x,y,w,h,k=9){X.fillStyle='rgba(3,2,25,.33)';for(let i=0;i<w;i+=k)X.fillRect(x+i,y,2,h);for(let j=0;j<h;j+=k)X.fillRect(x,y+j,w,2)}
+function wall(x,y,w,h){X.save();X.shadowColor='#8a3cff';X.shadowBlur=60;rr(x-8,y-8,w+16,h+16,8,'#05031d');X.restore();tile2(x,y,w,h);dots(x,y,w,h);rr(x-8,y-8,w+16,h+16,8,null,'#6a62e0',4)}
+function person(x,fy,h,col='#cfd4ff'){let u=h/7.5;X.fillStyle=col;X.beginPath();X.arc(x,fy-h+u*.55,u*.55,0,7);X.fill();X.beginPath();X.roundRect(x-u*.85,fy-h+u*1.3,u*1.7,u*3,u*.55);X.fill();X.beginPath();X.roundRect(x-u*.72,fy-u*3.6,u*.62,u*3.6,u*.2);X.roundRect(x+u*.1,fy-u*3.6,u*.62,u*3.6,u*.2);X.fill()}
+function floor(y,a=80,b=1000){X.strokeStyle='#6a62e0';X.lineWidth=5;X.beginPath();X.moveTo(a,y);X.lineTo(b,y);X.stroke()}
+function dim(x0,y0,x1,y1,s,col){let v=x0==x1;X.strokeStyle=col;X.lineWidth=5;X.beginPath();X.moveTo(x0,y0);X.lineTo(x1,y1);for(let [a,b] of [[x0,y0],[x1,y1]]){X.moveTo(a-(v?13:0),b-(v?0:13));X.lineTo(a+(v?13:0),b+(v?0:13))}X.stroke();if(!v)tx(s,(x0+x1)/2,y0-24,44,col,'center',800);else{X.save();X.translate(x0-26,(y0+y1)/2);X.rotate(-Math.PI/2);tx(s,0,0,44,col,'center',800);X.restore()}}
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+function led(x,y,w,h,n){let m=Math.round(n*h/w),o=led[n]||(led[n]=(()=>{let c=document.createElement('canvas');c.width=n;c.height=m;let Y=c.getContext('2d');Y.imageSmoothingQuality='high';Y.drawImage(img,690,380,800,800*h/w,0,0,n,m);return Y.getImageData(0,0,n,m).data})()),s=w/n;rr(x-6,y-6,w+12,h+12,8,'#030214','#6a62e0',4);for(let j=0;j<m;j++)for(let i=0;i<n;i++){let k=(j*n+i)*4;X.fillStyle=`rgb(${o[k]},${o[k+1]},${o[k+2]})`;X.beginPath();X.arc(x+(i+.5)*s,y+(j+.5)*s,s*.43,0,7);X.fill()}}
+function inst(k,cx,fy,on){let w=226,h=136,y=[fy-330,fy-h-4,fy-h-104][k],x=cx-w/2,c=on?CY:'#6a62e0';X.strokeStyle=c;X.lineWidth=6;X.beginPath();
+ if(k==0){let ty=fy-430;X.rect(x-14,ty,w+28,30);for(let i=0;i<8;i++){X.moveTo(x-14+i*31.7,ty+(i%2?0:30));X.lineTo(x-14+(i+1)*31.7,ty+(i%2?30:0))}for(let q of [x+34,x+w-34]){X.moveTo(q,ty+30);X.lineTo(q,y-6)}}
+ if(k==2){for(let q of [x+30,x+w-30]){X.moveTo(q,fy);X.lineTo(q,y+h);X.moveTo(q-30,fy-3);X.lineTo(q+30,fy-3)}X.moveTo(x+30,fy-50);X.lineTo(x+w-30,fy-50);X.moveTo(x+30,fy);X.lineTo(x+w-30,fy-98);X.moveTo(x+w-30,fy);X.lineTo(x+30,fy-98)}
+ X.stroke();X.save();if(!on)X.globalAlpha*=.55;wall(x,y,w,h);X.restore()}
+const SC=[
+(l,d,C)=>{title('','How much does\nan LED wall cost?',1);let x=110,y=520,w=860,h=516;wall(x,y,w,h);X.fillStyle='rgba(5,2,40,.88)';X.fillRect(x,y,w,h);let z=1+.05*Math.sin(l*7);
+ X.save();X.shadowColor=CY;X.shadowBlur=40;tx('$?,???',540,y+258+82*z,230*z,CY,'center',800);X.restore();dots(x,y,w,h);floor(1190);for(let i=0;i<5;i++)person(190+i*175,1190,130+(i*37)%26)},
+(l,d,C)=>{title('','Small LED wall',l*2);let s=62,fy=1190,w=620,h=372,x=170,y=fy-90-h,q=ez(l*2);fade(q,()=>{wall(x,y,w,h);X.strokeStyle='#6a62e0';X.lineWidth=8;X.beginPath();for(let a of [x+90,x+w-90]){X.moveTo(a,y+h+8);X.lineTo(a,fy)}X.stroke();person(900,fy,5.7*s)});floor(fy);
+ let a=C[1][0];fade((l-a)*4,()=>dim(x,y-40,x+w,y-40,'10 ft',CY));fade((l-a)*4,()=>dim(x-40,y,x-40,y+h,'6 ft','#ff7bdc'));
+ let p=(l-C[2][0]-.1)/1.2;if(p>0){fade(p*4,()=>{X.save();X.shadowColor=MG;X.shadowBlur=36;rr(90,352,900,186,26,'#17083f',MG,5);X.restore();tx('From',132,464,54,WH,'left',700);tx(usd(6999*ez(p))+(p>=1?'*':''),948,496,150,CY,'right',800);tx('*Approximate. Varies with size and installation.',540,1262,32,MU,'center',600)})}},
+(l,d,C)=>{let a=C[2][0];if(l<a){title('','The final price\ndepends on 3 things',l*2);['Size','Installation','Distance'].forEach((m,i)=>fade((l-.5-i*.35)*4,()=>{let y=560+i*200;rr(90,y,900,164,26,'#17125c','#6a62e0',4);rr(126,y+34,96,96,48,MG);tx(i+1,174,y+103,60,WH,'center',800);tx(m,264,y+105,68,WH,'left',800)}));return}
+ let k=l-a;title(1,'Size',k);let q=io((k-1.2)/.6)+io((k-2.8)/.6),g=(A)=>q<1?lp(A[0],A[1],q):lp(A[1],A[2],q-1),s=33,w=g([10,16,20])*s,h=g([6,9,12])*s,fy=880;wall(430-w/2,fy-26-h,w,h);person(890,fy,5.7*s);floor(fy);
+ [['Small','10 × 6 ft','From $6,999'],['Medium','16 × 9 ft','$12,000 to $45,000'],['Large','20 × 12 ft','$25,000 to $80,000']].forEach((r,i)=>{let on=Math.round(q)==i;fade(i?(k-[0,1.3,2.9][i])*4:k*4,()=>{let y=912+i*112;rr(80,y,920,100,18,on?'#2a1f9a':'#17125c',on?CY:'#4b46b8',on?5:3);tx(r[0],108,y+46,38,WH,'left',800);tx(r[1],108,y+82,30,MU,'left',600);tx(r[2],972,y+66,46,on?CY:WH,'right',800)})});
+ fade((k-1.4)*4,()=>tx('Medium and large: typical US market ranges, 2026',540,1290,29,MU,'center',600))},
+(l,d,C)=>{title(2,'Installation',l*2);let a=[C[1][0],C[2][0],C[3][0]],on=l<a[0]?-1:l<a[1]?0:l<a[2]?1:2;['Hanging','Floor','On a base'].forEach((m,i)=>{let x=80+i*312,c=on==i;fade((l-.2-i*.15)*4,()=>{rr(x,520,296,700,24,c?'#211b7a':'#110c4a',c?CY:'#4b46b8',c?6:3);inst(i,x+148,1070,c);floor(1070,x+20,x+276);tx(m,x+148,1160,50,c?CY:WH,'center',800)})})},
+(l,d,C)=>{title(3,'Distance',l*2);let b=C[1][0];[[90,'Close audience','More resolution',72,1],[555,'Far audience','Less resolution',30,3]].forEach(([x,m,r,n,k],i)=>{let on=!i&&l>b;fade((l-.3-i*.3)*4,()=>{led(x,520,435,300,n);person(x+(i?330:130),1060,i?120:215);floor(1060,x,x+435);tx(m,x+217,1140,46,on?CY:WH,'center',800);tx(r,x+217,1196,38,on?WH:MU,'center',600)})})},
+(l,d,C)=>{title('','Every wall gets\nits own quote',l*2);['Size','Installation type','Audience distance'].forEach((m,i)=>{let y=560+i*200,q=ez((l-.6-i*.45)*4);rr(90,y,900,164,26,'#17125c',q>.5?CY:'#4b46b8',4);rr(126,y+34,96,96,20,q>.5?CY:'#07042b','#6a62e0');if(q>0){X.strokeStyle='#07042b';X.lineWidth=14;X.lineCap=X.lineJoin='round';X.beginPath();X.moveTo(150,y+84);X.lineTo(168,y+104);X.lineTo(lp(168,200,q),y+lp(104,60,q));X.stroke()}tx(m,264,y+104,60,WH,'left',800)})},
+(l,d,C)=>{let q=ez(l*1.6);X.save();X.beginPath();X.roundRect(90,230,900,600,30);X.clip();let z=1.12-.12*q;X.translate(540,530);X.scale(z,z);X.drawImage(img,216,0,1728,1152,-450,-300,900,600);X.restore();rr(90,230,900,600,30,null,MG,4);
+ fade((l-.4)*3,()=>{tx('Get your quote',540,940,84,WH,'center',800)});fade((l-.8)*3,()=>{rr(150,985,780,140,28,CY);tx('240-615-0946',540,1083,92,'#07042b','center',800);tx('switchledpro.com',540,1198,50,WH,'center',700);tx('Small LED walls from about $6,999',540,1262,36,MU,'center',600)})}];
+function cap(t){for(let s of TL.scenes)for(let [a,b,x] of s.caps)if(t>=a&&t<b){F(46,800);let w=X.measureText(x).width,k=Math.min(1,840/w);let z=46*k;F(z,800);w=X.measureText(x).width;rr(540-w/2-30,1330,w+60,88,18,'rgba(0,0,0,.72)');tx(x,540,1391,z,WH,'center',800)}}
+function draw(t){X.globalAlpha=1;bg(t);let i=TL.scenes.findIndex(s=>t<s.e);if(i<0)i=6;let s=TL.scenes[i],l=t-s.s,d=s.e-s.s;SC[i](l,d,s.caps.map(c=>[c[0]-s.s,c[1]-s.s]),t);cap(t)}
+window.init=async tl=>{TL=tl;img=new Image();img.src='banner.jpg';await img.decode();await Promise.all([500,600,700,800].map(w=>document.fonts.load(w+' 40px "Inter Display"')))};
+window.frame=t=>{draw(t);return c.toDataURL('image/jpeg',.93).slice(23)};
+</script>
